@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersécurité Complète - Cours Théorique + TP Pratiques</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #00bcd4;
+            --danger: #d32f2f;
+            --warning: #f57c00;
+            --success: #388e3c;
+            --light: #f5f5f5;
+            --dark: #263238;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --light: #263238;
+            --dark: #eceff1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: var(--light);
+            transition: var(--transition);
+        }
+
+        .dark-mode body {
+            background: #1a1a1a;
+            color: #eceff1;
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            min-height: 100vh;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover {
+            background: rgba(0,188,212,0.3);
+            transform: translateX(5px);
+        }
+
+        .sidebar a.active {
+            background: var(--accent);
+            font-weight: bold;
+            transform: translateX(5px);
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding: 10px 0;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px 40px;
+            background: white;
+        }
+
+        .dark-mode .main {
+            background: #1e1e1e;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* CONTROLS */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 50;
+        }
+
+        .btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* SECTIONS */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary);
+        }
+
+        .dark-mode .section-content {
+            background: #2a2a2a;
+            color: #eceff1;
+        }
+
+        .section-content h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .dark-mode .section-content h2 {
+            color: var(--accent);
+        }
+
+        .section-content h3 {
+            color: var(--secondary);
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .dark-mode .section-content h3 {
+            color: #64b5f6;
+        }
+
+        .section-content h4 {
+            color: var(--accent);
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .section-content ul, .section-content ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .section-content li {
+            margin-bottom: 8px;
+        }
+
+        /* BOXES */
+        .box {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-color: #1976d2;
+            color: #0d47a1;
+        }
+
+        .dark-mode .info-box {
+            background: rgba(25,118,210,0.2);
+            color: #64b5f6;
+        }
+
+        .danger-box {
+            background: #ffebee;
+            border-color: #d32f2f;
+            color: #b71c1c;
+        }
+
+        .dark-mode .danger-box {
+            background: rgba(211,47,47,0.2);
+            color: #ef5350;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-color: #f57c00;
+            color: #e65100;
+        }
+
+        .dark-mode .warning-box {
+            background: rgba(245,124,0,0.2);
+            color: #ffb74d;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-color: #388e3c;
+            color: #1b5e20;
+        }
+
+        .dark-mode .success-box {
+            background: rgba(56,142,60,0.2);
+            color: #81c784;
+        }
+
+        .example-box {
+            background: #f5f5f5;
+            border-color: #616161;
+            color: #212121;
+            font-family: monospace;
+        }
+
+        .dark-mode .example-box {
+            background: #2a2a2a;
+            color: #00ff41;
+        }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+        }
+
+        table th {
+            background: var(--secondary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .dark-mode table td {
+            border-bottom-color: #444;
+        }
+
+        table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .dark-mode table tr:hover {
+            background: #3a3a3a;
+        }
+
+        /* CODE */
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d32f2f;
+        }
+
+        .dark-mode code {
+            background: #3a3a3a;
+            color: #ffb74d;
+        }
+
+        .code-block {
+            background: #263238;
+            color: #00ff41;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            border: 1px solid #444;
+        }
+
+        /* CARDS */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .dark-mode .card {
+            background: #2a2a2a;
+            color: #eceff1;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .dark-mode .card h4 {
+            color: var(--accent);
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                position: relative;
+                max-height: 300px;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .controls {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                justify-content: center;
+                margin: 20px 0;
+            }
+
+            header {
+                margin-top: 10px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main {
+                padding: 15px;
+            }
+
+            .section-content {
+                padding: 15px;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            table th, table td {
+                padding: 8px 5px;
+            }
+        }
+
+        .highlight {
+            background: #ffeb3b;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+
+        @media print {
+            .sidebar,
+            .controls {
+                display: none;
+            }
+
+            .main {
+                margin: 0;
+                padding: 20px;
+            }
+
+            .wrapper {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>🔐 Cybersécurité</h1>
+                <p>Cours Complet + TP</p>
+            </div>
+
+            <ul id="mainNav">
+                <li class="section-title">📚 THÉORIE</li>
+                <li><a href="javascript:void(0)" onclick="showSection('accueil')" class="nav-link" data-section="accueil">Accueil</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('vulnerabilites')" class="nav-link" data-section="vulnerabilites">Vulnérabilités Courantes</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('code-insecurise')" class="nav-link" data-section="code-insecurise">Code Non Sécurisé</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('types-attaques')" class="nav-link" data-section="types-attaques">Types d'Attaques</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('defense')" class="nav-link" data-section="defense">Stratégies de Défense</a></li>
+
+                <li class="section-title">🛠️ PRATIQUE - TP</li>
+                <li><a href="javascript:void(0)" onclick="showSection('tp-nmap')" class="nav-link" data-section="tp-nmap">TP1: Nmap</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('tp-sql')" class="nav-link" data-section="tp-sql">TP2: Injection SQL</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('tp-malwares')" class="nav-link" data-section="tp-malwares">TP3: Malwares</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('tp-rigek')" class="nav-link" data-section="tp-rigek">TP4: RIG EK</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('tp-windows')" class="nav-link" data-section="tp-windows">TP5: Windows</a></li>
+
+                <li class="section-title">🎯 SYNTHÈSE</li>
+                <li><a href="javascript:void(0)" onclick="showSection('outils')" class="nav-link" data-section="outils">Outils Essentiels</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('checklist')" class="nav-link" data-section="checklist">Checklist d'Audit</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('conclusion')" class="nav-link" data-section="conclusion">Conclusion</a></li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+            <header id="mainHeader">
+                <h1>Bienvenue</h1>
+                <p>Guide complet de cybersécurité - Théorie + Travaux Pratiques</p>
+            </header>
+
+            <!-- ACCUEIL -->
+            <div id="accueil" class="section active">
+                <div class="section-content">
+                    <h2>📖 Guide Complet de Cybersécurité</h2>
+                    <p>Bienvenue dans ce guide complet qui combine la théorie fondamentale et les travaux pratiques réels. Vous découvrirez :</p>
+                    
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">Concepts Théoriques</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">TP Pratiques</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">Outils & Techniques</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Applicable</div>
+                        </div>
+                    </div>
+
+                    <h3>Contenu Principal</h3>
+                    <ul>
+                        <li><strong>Vulnérabilités:</strong> Types courants, impacts, exemples réels</li>
+                        <li><strong>Code Non Sécurisé:</strong> Erreurs courantes, bonnes pratiques</li>
+                        <li><strong>Types d'Attaques:</strong> Reconnaissance, injection, malwares</li>
+                        <li><strong>Défense:</strong> Stratégies, outils, contre-mesures</li>
+                        <li><strong>TP Pratiques:</strong> Nmap, Injection SQL, Malwares, RIG EK, Windows</li>
+                    </ul>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Important:</strong> Ce contenu est uniquement éducatif. L'utilisation de ces techniques sans autorisation est illégale.
+                    </div>
+                </div>
+            </div>
+
+            <!-- VULNÉRABILITÉS -->
+            <div id="vulnerabilites" class="section">
+                <div class="section-content">
+                    <h2>1. Vulnérabilités Logicielles Courantes</h2>
+                    
+                    <h3>Définition</h3>
+                    <p>Une vulnérabilité est un comportement imprévu d'une application qui pose des problèmes de sécurité. Elle peut résulter de bugs, d'une mauvaise conception ou de l'environnement d'exécution.</p>
+
+                    <h3>Types de Vulnérabilités Critiques</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>🔓 Accès aux Données</h4>
+                            <p>Récupération non autorisée de données sensibles (base clients, données internes, credentials).</p>
+                            <p><strong>Impact:</strong> Vol d'identité, usurpation, fraude</p>
+                        </div>
+                        <div class="card">
+                            <h4>📈 Élévation de Privilèges</h4>
+                            <p>Un utilisateur standard devient administrateur sans autorisation.</p>
+                            <p><strong>Impact:</strong> Contrôle total du système</p>
+                        </div>
+                        <div class="card">
+                            <h4>⛔ Déni de Service (DoS)</h4>
+                            <p>Rendre un service indisponible pour les utilisateurs légitimes.</p>
+                            <p><strong>Impact:</strong> Perte de revenus, réputation endommagée</p>
+                        </div>
+                        <div class="card">
+                            <h4>⚙️ Exécution de Code</h4>
+                            <p>Permettre à un attaquant d'exécuter du code arbitraire sur le système.</p>
+                            <p><strong>Impact:</strong> Compromission totale</p>
+                        </div>
+                    </div>
+
+                    <h3>Vulnérabilités Locales vs Distantes</h3>
+                    <table>
+                        <tr>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Danger</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Locale</strong></td>
+                            <td>Nécessite un accès local à la machine</td>
+                            <td>Moyen (accès physique requis)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Distante</strong></td>
+                            <td>Exploitable via services réseau (RPC, HTTP)</td>
+                            <td>🔴 TRÈS ÉLEVÉ (propagation rapide)</td>
+                        </tr>
+                    </table>
+
+                    <h3>Vulnérabilités 0-Day</h3>
+                    <div class="danger-box">
+                        <strong>Définition:</strong> Vulnérabilités non encore corrigées, découvertes par des chercheurs en sécurité.<br><br>
+                        <strong>Processus:</strong> Le chercheur contacte l'éditeur, un délai de grâce permet de publier un correctif avant la divulgation publique.<br><br>
+                        <strong>Protection:</strong> Filtrage réseau, WAF (Web Application Firewall), IDS/IPS, mises à jour rapides
+                    </div>
+
+                    <h3>Vers Informatiques</h3>
+                    <p>Malwares qui s'auto-propagent via des services réseau vulnérables (ex: vers Nimda utilisant SMB).</p>
+                    <div class="success-box">
+                        <strong>Protection:</strong> Pare-feu logiciel, mises à jour régulières, segmentation réseau
+                    </div>
+
+                    <h3>Drive-By Download</h3>
+                    <p>Exploitation de vulnérabilités dans navigateurs et plugins lors de la visite d'un site web compromis.</p>
+                    <div class="example-box">
+Scénario typique:
+1. Utilisateur visite un site légitime (homeimprovement.com)
+2. Le site contient un iFrame invisible
+3. iFrame pointe vers serveur malveillant
+4. JavaScript détecte le navigateur/OS
+5. Exploit kit envoie l'exploit approprié
+6. Malware téléchargé et exécuté
+                    </div>
+                </div>
+            </div>
+
+            <!-- CODE NON SÉCURISÉ -->
+            <div id="code-insecurise" class="section">
+                <div class="section-content">
+                    <h2>2. Pratiques de Code Non Sécurisées</h2>
+                    
+                    <h3>Contexte</h3>
+                    <p>Dans un monde interconnecté, un code non sécurisé peut avoir des conséquences graves (financières, physiques, légales) surtout dans les secteurs sensibles : finance, santé, énergie, transport.</p>
+
+                    <h3>Sources Courantes de Vulnérabilités</h3>
+                    <ul>
+                        <li>❌ Pas de validation des entrées utilisateur</li>
+                        <li>❌ Concaténation directe dans les requêtes SQL</li>
+                        <li>❌ Gestion inadéquate des erreurs (exposition d'infos sensibles)</li>
+                        <li>❌ Chemins d'accès statiques</li>
+                        <li>❌ Paramètres de contrôle d'accès inadéquats</li>
+                        <li>❌ Stockage de données sensibles en clair</li>
+                    </ul>
+
+                    <h3>Exemple 1: Injection SQL (DANGEREUSE)</h3>
+                    <div class="danger-box">
+                        <strong>Code VULNÉRABLE:</strong>
+                        <div class="code-block">
+// Python - VULNERABLE
+username = input("Username: ")
+query = "SELECT * FROM users WHERE username = '" + username + "'"
+result = db.execute(query)
+                        </div>
+                        <strong>Attaque:</strong> Un utilisateur entre: <code>' OR '1'='1</code>
+                        <div class="code-block">
+// Requête résultante:
+SELECT * FROM users WHERE username = '' OR '1'='1'
+// Retourne TOUS les utilisateurs!
+                        </div>
+                    </div>
+
+                    <h3>Exemple 1: Injection SQL (SÉCURISÉE)</h3>
+                    <div class="success-box">
+                        <strong>Code SÉCURISÉ - Prepared Statements:</strong>
+                        <div class="code-block">
+// Python - SÉCURISÉ
+username = input("Username: ")
+query = "SELECT * FROM users WHERE username = ?"
+result = db.execute(query, (username,))
+                        </div>
+                        Les paramètres sont séparés du code SQL, l'injection est impossible!
+                    </div>
+
+                    <h3>Bonnes Pratiques de Codage Sécurisé</h3>
+                    <div class="success-box">
+                        <strong>✓ DO:</strong>
+                        <ul>
+                            <li>Valider TOUTES les entrées utilisateur (whitelist)</li>
+                            <li>Utiliser des requêtes paramétrées</li>
+                            <li>Encoder les données en sortie</li>
+                            <li>Implémenter le "Principle of Least Privilege"</li>
+                            <li>Gérer les erreurs correctement (ne pas exposer d'infos sensibles)</li>
+                            <li>Utiliser HTTPS pour les communications</li>
+                            <li>Tester la sécurité régulièrement</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TYPES D'ATTAQUES -->
+            <div id="types-attaques" class="section">
+                <div class="section-content">
+                    <h2>3. Types d'Attaques Informatiques</h2>
+                    
+                    <h3>Phase 1: Reconnaissance</h3>
+                    <p>L'attaquant collecte des informations sur la cible SANS attaquer directement.</p>
+                    <div class="info-box">
+                        <strong>Techniques:</strong>
+                        <ul>
+                            <li><code>Nmap</code>: Scanner les ports ouverts et services</li>
+                            <li><code>OSINT</code>: Collecte d'informations publiques</li>
+                            <li><code>DNS Enumeration</code>: Énumération des enregistrements DNS</li>
+                            <li><code>Social Engineering</code>: Obtenir des infos via les gens</li>
+                        </ul>
+                    </div>
+
+                    <h3>Phase 2: Exploitation des Vulnérabilités</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>💉 Injection SQL</h4>
+                            <p>Injecter du SQL malveillant pour accéder à la base de données</p>
+                            <p><strong>Progression:</strong> Test → Énumération → Extraction</p>
+                        </div>
+                        <div class="card">
+                            <h4>📦 Drive-By Download</h4>
+                            <p>Exploitation de vulnérabilités navigateur via sites compromis</p>
+                            <p><strong>Résultat:</strong> Installation automatique de malwares</p>
+                        </div>
+                        <div class="card">
+                            <h4>🪄 Remote Code Execution</h4>
+                            <p>Exécuter du code arbitraire sur le serveur</p>
+                            <p><strong>Exemple:</strong> Command Injection, Buffer Overflow</p>
+                        </div>
+                        <div class="card">
+                            <h4>🚪 Brute Force</h4>
+                            <p>Essayer tous les mots de passe possibles</p>
+                            <p><strong>Défense:</strong> Rate limiting, captcha, 2FA</p>
+                        </div>
+                    </div>
+
+                    <h3>Phase 3: Post-Exploitation</h3>
+                    <p>Après avoir compromis un système, l'attaquant :</p>
+                    <ul>
+                        <li>Établit une <strong>persistence</strong> (backdoor, RAT)</li>
+                        <li>Élève les <strong>privilèges</strong> (privilege escalation)</li>
+                        <li>Établit une <strong>communication C2</strong> (Command & Control)</li>
+                        <li><strong>Exfiltrate les données</strong> ou installe des malwares secondaires</li>
+                    </ul>
+
+                    <h3>Types de Malwares</h3>
+                    <table>
+                        <tr>
+                            <th>Type</th>
+                            <th>Définition</th>
+                            <th>Exemple</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Trojan</strong></td>
+                            <td>Malware qui se déguise en logiciel légitime</td>
+                            <td>RAT (Remote Access Trojan)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ransomware</strong></td>
+                            <td>Chiffre les données et demande rançon</td>
+                            <td>Cerber, WannaCry</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Worm</strong></td>
+                            <td>S'auto-propage via services réseau</td>
+                            <td>Nimda (SMB)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spyware</strong></td>
+                            <td>Surveille les activités utilisateur</td>
+                            <td>Keyloggers, Remcos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Banking Trojan</strong></td>
+                            <td>Vole les données bancaires</td>
+                            <td>Dridex</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- DÉFENSE -->
+            <div id="defense" class="section">
+                <div class="section-content">
+                    <h2>4. Stratégies de Défense et Mitigation</h2>
+                    
+                    <h3>Principe: Defense in Depth</h3>
+                    <p>Plusieurs couches de défense plutôt qu'une seule solution parfaite.</p>
+                    <div class="info-box">
+                        <strong>Modèle OSI:</strong> Chaque couche (réseau, OS, application) doit être sécurisée
+                    </div>
+
+                    <h3>Défenses Réseau</h3>
+                    <ul>
+                        <li><strong>Firewall:</strong> Filtrer le trafic réseau (ports, protocoles)</li>
+                        <li><strong>IDS/IPS:</strong> Détecter et bloquer les attaques</li>
+                        <li><strong>DMZ:</strong> Zone tampon entre Internet et réseau interne</li>
+                        <li><strong>VPN:</strong> Chiffrer la communication</li>
+                        <li><strong>DNS Filtering:</strong> Bloquer les sites malveillants</li>
+                        <li><strong>Network Segmentation:</strong> Isoler les systèmes critiques</li>
+                    </ul>
+
+                    <h3>Défenses Système (Host-Based)</h3>
+                    <ul>
+                        <li><strong>Antivirus/Antimalware:</strong> Détection par signatures et heuristiques</li>
+                        <li><strong>EDR (Endpoint Detection & Response):</strong> Surveillance comportementale</li>
+                        <li><strong>Application Whitelisting:</strong> Seules les apps approuvées</li>
+                        <li><strong>Patch Management:</strong> Mises à jour régulières</li>
+                        <li><strong>Firewall Logiciel:</strong> Contrôle des ports sortants</li>
+                    </ul>
+
+                    <h3>Défenses Applications</h3>
+                    <ul>
+                        <li><strong>Input Validation:</strong> Valider TOUTES les entrées</li>
+                        <li><strong>WAF (Web Application Firewall):</strong> Bloquer les patterns d'injection</li>
+                        <li><strong>Secure Coding:</strong> Utiliser des fonctions sécurisées</li>
+                        <li><strong>API Rate Limiting:</strong> Prévenir les brute force</li>
+                        <li><strong>HTTPS/TLS:</strong> Chiffrement des données en transit</li>
+                    </ul>
+
+                    <h3>Gestion des Identités</h3>
+                    <ul>
+                        <li><strong>MFA (Multi-Factor Authentication):</strong> Quelque chose que vous savez + possédez + êtes</li>
+                        <li><strong>Strong Passwords:</strong> Minimum 12 caractères, complexité</li>
+                        <li><strong>Principle of Least Privilege:</strong> Permissions minimales nécessaires</li>
+                        <li><strong>Access Control:</strong> RBAC (Role-Based) ou ABAC (Attribute-Based)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TP NMAP -->
+            <div id="tp-nmap" class="section">
+                <div class="section-content">
+                    <h2>TP1: Nmap - Reconnaissance Réseau</h2>
+                    
+                    <h3>Objectifs</h3>
+                    <ul>
+                        <li>Découvrir les hôtes actifs sur un réseau</li>
+                        <li>Identifier les ports ouverts et services</li>
+                        <li>Détecter les versions de services</li>
+                        <li>Identifier le système d'exploitation</li>
+                    </ul>
+
+                    <h3>Commandes Essentielles</h3>
+                    <div class="code-block">
+# Page de manuel
+$ man nmap
+
+# Scanner la machine locale
+$ nmap -A -T4 localhost
+
+# Scanner un réseau entier
+$ nmap -A -T4 10.0.2.0/24
+
+# Scanner un serveur distant
+$ nmap -A -T4 scanme.nmap.org
+                    </div>
+
+                    <h3>Résultats Typiques</h3>
+                    <table>
+                        <tr>
+                            <th>PORT</th>
+                            <th>STATE</th>
+                            <th>SERVICE</th>
+                            <th>VERSION</th>
+                        </tr>
+                        <tr>
+                            <td>21</td>
+                            <td>open</td>
+                            <td>ftp</td>
+                            <td>vsftpd 2.0.8</td>
+                        </tr>
+                        <tr>
+                            <td>22</td>
+                            <td>open</td>
+                            <td>ssh</td>
+                            <td>OpenSSH 8.2</td>
+                        </tr>
+                        <tr>
+                            <td>80</td>
+                            <td>open</td>
+                            <td>http</td>
+                            <td>Apache 2.4.7</td>
+                        </tr>
+                    </table>
+
+                    <h3>Interprétation</h3>
+                    <div class="info-box">
+                        <strong>open:</strong> Port accessible, un service l'écoute (exploitable)<br>
+                        <strong>closed:</strong> Port fermé, aucun service<br>
+                        <strong>filtered:</strong> Firewall bloque (statut indéterminé)
+                    </div>
+
+                    <h3>Points Clés</h3>
+                    <div class="success-box">
+                        ✓ Nmap est l'outil de reconnaissance standard<br>
+                        ✓ <code>-A</code> = détection agressive, <code>-T4</code> = timing rapide<br>
+                        ✓ Les ports ouverts indiquent des services potentiellement exploitables<br>
+                        ✓ Les versions des services révèlent les CVE connus
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP SQL -->
+            <div id="tp-sql" class="section">
+                <div class="section-content">
+                    <h2>TP2: Injection SQL - Analyse d'Attaque</h2>
+                    
+                    <h3>Progression d'une Attaque SQL</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>1️⃣ Test de Vulnérabilité</h4>
+                            <p><code>1=1</code></p>
+                            <p>Si l'app retourne un enregistrement au lieu d'une erreur → VULNÉRABLE</p>
+                        </div>
+                        <div class="card">
+                            <h4>2️⃣ Extraction de Métadonnées</h4>
+                            <p><code>union select database(), user()#</code></p>
+                            <p>Récupère le nom de la BD et l'utilisateur MySQL</p>
+                        </div>
+                        <div class="card">
+                            <h4>3️⃣ Détection de Version</h4>
+                            <p><code>union select null, version()#</code></p>
+                            <p>MySQL 5.7.12 → Permet d'identifier les CVE</p>
+                        </div>
+                        <div class="card">
+                            <h4>4️⃣ Énumération</h4>
+                            <p><code>information_schema.tables</code></p>
+                            <p>Liste complète de toutes les tables</p>
+                        </div>
+                        <div class="card">
+                            <h4>5️⃣ Extraction de Données</h4>
+                            <p><code>union select user, password from users#</code></p>
+                            <p>Noms d'utilisateurs ET hashs des mots de passe!</p>
+                        </div>
+                        <div class="card">
+                            <h4>6️⃣ Cracking des Hashs</h4>
+                            <p>Sites comme crackstation.net</p>
+                            <p>Convertit les hashs en mots de passe en clair</p>
+                        </div>
+                    </div>
+
+                    <h3>Exemple d'Attaque Réelle</h3>
+                    <div class="danger-box">
+                        <strong>Entrée malveillante:</strong>
+                        <div class="code-block">
+1' or 1=1 union select user, password from users#
+                        </div>
+                        <strong>Requête SQL originale:</strong>
+                        <div class="code-block">
+SELECT * FROM users WHERE id = [INPUT]
+                        </div>
+                        <strong>Requête exécutée:</strong>
+                        <div class="code-block">
+SELECT * FROM users WHERE id = 1' or 1=1 union select user, password from users#
+                        </div>
+                        <strong>Résultat:</strong> Tous les utilisateurs ET leurs mots de passe extraits!
+                    </div>
+
+                    <h3>Défense: Prepared Statements</h3>
+                    <div class="success-box">
+                        <div class="code-block">
+# VULNÉRABLE
+query = "SELECT * FROM users WHERE id = '" + user_input + "'"
+
+# SÉCURISÉ
+query = "SELECT * FROM users WHERE id = ?"
+result = db.execute(query, (user_input,))
+                        </div>
+                        Les paramètres sont séparés du code, l'injection devient impossible!
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP MALWARES -->
+            <div id="tp-malwares" class="section">
+                <div class="section-content">
+                    <h2>TP3: Extraction et Analyse de Malwares</h2>
+                    
+                    <h3>Processus d'Extraction</h3>
+                    <ol>
+                        <li><strong>Ouvrir la capture PCAP</strong> dans Wireshark</li>
+                        <li><strong>Localiser la requête HTTP GET</strong> pour le fichier malveillant</li>
+                        <li><strong>Suivre le flux TCP</strong>: Right click > Follow > TCP Stream</li>
+                        <li><strong>Examiner les données binaires</strong> et signatures de fichiers</li>
+                        <li><strong>Extraire le fichier</strong>: File > Export Objects > HTTP > Save As</li>
+                        <li><strong>Vérifier le type de fichier</strong>: <code>$ file malware.exe</code></li>
+                        <li><strong>Analyser dans un sandbox</strong> (isolé, machine virtuelle)</li>
+                    </ol>
+
+                    <h3>Signatures de Fichiers Courants</h3>
+                    <table>
+                        <tr>
+                            <th>Signature</th>
+                            <th>Type</th>
+                            <th>Extension</th>
+                            <th>Danger</th>
+                        </tr>
+                        <tr>
+                            <td><code>MZ</code></td>
+                            <td>Executable Windows</td>
+                            <td>.exe, .dll</td>
+                            <td>🔴 CRITIQUE</td>
+                        </tr>
+                        <tr>
+                            <td><code>CWS</code></td>
+                            <td>Compressed Flash</td>
+                            <td>.swf</td>
+                            <td>🔴 CRITIQUE</td>
+                        </tr>
+                        <tr>
+                            <td><code>PK</code></td>
+                            <td>ZIP Archive</td>
+                            <td>.zip, .jar</td>
+                            <td>⚠️ Moyen</td>
+                        </tr>
+                        <tr>
+                            <td><code>%PDF</code></td>
+                            <td>PDF Document</td>
+                            <td>.pdf</td>
+                            <td>⚠️ Moyen</td>
+                        </tr>
+                    </table>
+
+                    <h3>Analyse de Malwares en Sandbox</h3>
+                    <div class="info-box">
+                        <strong>Environnement isolé:</strong> VM déconnectée d'Internet<br>
+                        <strong>Monitoring:</strong> Traces systèmes, connexions réseau, modifications fichiers<br>
+                        <strong>Outils:</strong> Process Explorer, Procmon, Wireshark<br>
+                        <strong>Documentation:</strong> Comportement, IOCs (Indicators of Compromise)
+                    </div>
+                </div>
+            </div>
+
+            <!-- TP RIG EK -->
+            <div id="tp-rigek" class="section">
+                <div class="section-content">
+                    <h2>TP4: RIG EK - Exploit Kit et Ransomware</h2>
+                    
+                    <h3>Qu'est-ce qu'un Exploit Kit ?</h3>
+                    <p>Un kit d'exploitation sophistiqué qui utilise plusieurs sites web et redirections pour infecter un ordinateur. Utilise la détection de navigateur pour sélectionner l'exploit approprié.</p>
+
+                    <h3>Chaîne d'Infection RIG EK Typique</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>1. Drive-By Download</h4>
+                            <p>Utilisateur visite un site web légitime (compromis)</p>
+                        </div>
+                        <div class="card">
+                            <h4>2. Injection de Code</h4>
+                            <p>Site contient iFrame invisible pointant vers malware</p>
+                        </div>
+                        <div class="card">
+                            <h4>3. Détection de Navigateur</h4>
+                            <p>JavaScript détecte type/version pour exploit spécifique</p>
+                        </div>
+                        <div class="card">
+                            <h4>4. Exploitation</h4>
+                            <p>Fichier Flash ou JavaScript exploit envoyé/exécuté</p>
+                        </div>
+                        <div class="card">
+                            <h4>5. Installation Malware</h4>
+                            <p>Malware principal (ransomware, RAT) téléchargé</p>
+                        </div>
+                        <div class="card">
+                            <h4>6. Communication C2C</h4>
+                            <p>Malware contacte serveur de commande pour instructions</p>
+                        </div>
+                    </div>
+
+                    <h3>Cas Réel: Infection Cerber Ransomware</h3>
+                    <div class="warning-box">
+                        <strong>Date:</strong> 27 janvier 2017 - 22:54:43<br>
+                        <strong>Source:</strong> 172.16.4.193 (Attaquant)<br>
+                        <strong>Destination:</strong> 194.87.234.129 (Russie)<br>
+                        <strong>Site compromis:</strong> homeimprovement.com<br>
+                        <strong>Exploit Kit:</strong> RIG EK<br>
+                        <strong>Charge utile:</strong> Ransomware Cerber<br>
+                        <strong>Serveur C2C:</strong> p27dokhpz2n7nvgr.1jw2lx.top
+                    </div>
+
+                    <h3>Outils d'Investigation</h3>
+                    <ul>
+                        <li><strong>Kibana:</strong> Visualiser les alertes NIDS</li>
+                        <li><strong>Sguil:</strong> Examiner les alertes IDS détaillées</li>
+                        <li><strong>Wireshark:</strong> Analyser les flux HTTP et extraire les objets</li>
+                        <li><strong>VirusTotal:</strong> Vérifier les hashs SHA-1 contre les signatures</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TP WINDOWS -->
+            <div id="tp-windows" class="section">
+                <div class="section-content">
+                    <h2>TP5: Attaque Windows avec RAT Remcos</h2>
+                    
+                    <h3>Qu'est-ce qu'un RAT ?</h3>
+                    <p><strong>RAT (Remote Access Trojan)</strong> = Logiciel qui permet à un attaquant de contrôler un ordinateur à distance. Remcos est spécialisé dans le keylogging et l'espionnage.</p>
+
+                    <h3>Attaque du 19 Mars 2019</h3>
+                    <div class="danger-box">
+                        <strong>Hôte Compromis:</strong> Bobby-tiger-PC (10.0.90.215)<br>
+                        <strong>Domaine:</strong> littletigers.info<br>
+                        <strong>Durée:</strong> 3 heures, pic d'activité 3 minutes 43 secondes<br>
+                        <strong>Malwares identifiés:</strong> 3 fichiers exécutables
+                    </div>
+
+                    <h3>Chronologie de l'Attaque</h3>
+                    <table>
+                        <tr>
+                            <th>Heure</th>
+                            <th>Événement</th>
+                            <th>Malware</th>
+                        </tr>
+                        <tr>
+                            <td>01:45:03</td>
+                            <td>Mise à jour DNS suspecte</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>01:45:28</td>
+                            <td>Téléchargement test1.exe</td>
+                            <td>Win32 Trojan-Spy</td>
+                        </tr>
+                        <tr>
+                            <td>01:45:53</td>
+                            <td>Communication Remcos port 2404</td>
+                            <td>Remcos RAT</td>
+                        </tr>
+                        <tr>
+                            <td>01:46:14</td>
+                            <td>Téléchargement f4.exe</td>
+                            <td>Trojan Downloader</td>
+                        </tr>
+                        <tr>
+                            <td>04:54:34</td>
+                            <td>Communication SSL blacklistée</td>
+                            <td>Dridex Banking Trojan</td>
+                        </tr>
+                    </table>
+
+                    <h3>Points Clés</h3>
+                    <div class="success-box">
+                        ✓ Les attaques Windows sont sophistiquées et multi-étapes<br>
+                        ✓ Les RATs établissent une persistence à long terme<br>
+                        ✓ La communication C2C est souvent chiffrée<br>
+                        ✓ Les certificats SSL blacklistés révèlent des malwares<br>
+                        ✓ Les hashs permettent d'identifier rapidement les menaces
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUTILS -->
+            <div id="outils" class="section">
+                <div class="section-content">
+                    <h2>Outils Essentiels en Cybersécurité</h2>
+                    
+                    <h3>Reconnaissance & Scanning</h3>
+                    <table>
+                        <tr>
+                            <th>Outil</th>
+                            <th>Fonction</th>
+                            <th>Utilité</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Nmap</strong></td>
+                            <td>Scan de réseau et de ports</td>
+                            <td>Découverte d'hôtes et services</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Zenmap</strong></td>
+                            <td>GUI pour Nmap</td>
+                            <td>Interface graphique amicale</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Masscan</strong></td>
+                            <td>Scan très rapide</td>
+                            <td>Scans de gros réseaux</td>
+                        </tr>
+                    </table>
+
+                    <h3>Analyse de Paquets Réseau</h3>
+                    <table>
+                        <tr>
+                            <th>Outil</th>
+                            <th>Fonction</th>
+                            <th>Utilité</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Wireshark</strong></td>
+                            <td>Analyse de paquets GUI</td>
+                            <td>Capture et analyse détaillée</td>
+                        </tr>
+                        <tr>
+                            <td><strong>tcpdump</strong></td>
+                            <td>Capture de paquets CLI</td>
+                            <td>Ligne de commande, puissant</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tshark</strong></td>
+                            <td>Terminal Wireshark</td>
+                            <td>Analyse en ligne de commande</td>
+                        </tr>
+                    </table>
+
+                    <h3>Détection et Investigation</h3>
+                    <table>
+                        <tr>
+                            <th>Outil</th>
+                            <th>Type</th>
+                            <th>Fonction</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Sguil</strong></td>
+                            <td>IDS GUI</td>
+                            <td>Visualiser les alertes IDS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kibana</strong></td>
+                            <td>SIEM Visualization</td>
+                            <td>Dashboards et corrélation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Snort</strong></td>
+                            <td>IDS/IPS</td>
+                            <td>Détection d'intrusions</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CHECKLIST -->
+            <div id="checklist" class="section">
+                <div class="section-content">
+                    <h2>Checklist de Sécurité - Audit d'Un Système</h2>
+                    
+                    <h3>Avant Toute Intervention</h3>
+                    <div class="warning-box">
+                        ☑️ Obtenir une <strong>autorisation écrite explicite</strong><br>
+                        ☑️ Définir le <strong>scope et les limites</strong> de l'audit<br>
+                        ☑️ Documenter l'<strong>accès et les modifications</strong><br>
+                        ☑️ Avoir une <strong>procédure d'escalade</strong> définie
+                    </div>
+
+                    <h3>Phase de Reconnaissance</h3>
+                    <div class="info-box">
+                        ☑️ Scanner les ports ouverts avec Nmap<br>
+                        ☑️ Identifier les services et versions<br>
+                        ☑️ Détecter le système d'exploitation<br>
+                        ☑️ Documenter les découvertes
+                    </div>
+
+                    <h3>Phase d'Exploitation</h3>
+                    <div class="warning-box">
+                        ☑️ Tester les vulnérabilités connues (CVE)<br>
+                        ☑️ Vérifier les configurations par défaut<br>
+                        ☑️ Tester l'injection SQL sur les formulaires<br>
+                        ☑️ Chercher les chemins traversée de répertoire<br>
+                        ☑️ Tester l'authentification et l'autorisation
+                    </div>
+
+                    <h3>Rapport Final</h3>
+                    <div class="success-box">
+                        ☑️ <strong>Résumé exécutif</strong> (pour management)<br>
+                        ☑️ <strong>Détails techniques</strong> de chaque vulnérabilité<br>
+                        ☑️ <strong>Score de sévérité</strong> CVSS pour chaque problème<br>
+                        ☑️ <strong>Recommandations</strong> de correction<br>
+                        ☑️ <strong>Preuves</strong> (screenshots, logs)<br>
+                        ☑️ <strong>Timeline</strong> des découvertes
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONCLUSION -->
+            <div id="conclusion" class="section">
+                <div class="section-content">
+                    <h2>Conclusion - Synthèse Finale</h2>
+                    
+                    <h3>Points Essentiels à Retenir</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>🎯 Reconnaissance</h4>
+                            <p><code>Nmap</code> est l'outil de base pour découvrir les ports et services ouverts</p>
+                        </div>
+                        <div class="card">
+                            <h4>💉 Injection SQL</h4>
+                            <p>Progression: Test → Énumération → Extraction. Défense: Prepared Statements</p>
+                        </div>
+                        <div class="card">
+                            <h4>📦 Malwares</h4>
+                            <p>Extraire depuis PCAP, vérifier signatures, analyser en sandbox</p>
+                        </div>
+                        <div class="card">
+                            <h4>🎯 Exploit Kits</h4>
+                            <p>Drive-by downloads via sites compromis, détection de navigateur sophistiquée</p>
+                        </div>
+                        <div class="card">
+                            <h4>🪟 RAT/Malwares</h4>
+                            <p>Communication C2C chiffrée, persistence établie, données exfiltrées</p>
+                        </div>
+                        <div class="card">
+                            <h4>🛡️ Défense</h4>
+                            <p>Defense in depth: réseau + système + application + données</p>
+                        </div>
+                    </div>
+
+                    <h3>Compétences Acquises</h3>
+                    <div class="success-box">
+                        <strong>Technique:</strong><br>
+                        ✓ Utiliser Nmap, Wireshark, Sguil, Kibana<br>
+                        ✓ Extraire et analyser les malwares<br>
+                        ✓ Tracer une attaque<br>
+                        ✓ Documenter les findings de sécurité<br><br>
+                        
+                        <strong>Conceptuel:</strong><br>
+                        ✓ Comprendre les phases d'une attaque<br>
+                        ✓ Identifier les vulnérabilités courantes<br>
+                        ✓ Proposer des mitigations appropriées<br>
+                        ✓ Évaluer le risque de sécurité
+                    </div>
+
+                    <div class="danger-box">
+                        <strong>⚠️ Rappel Important:</strong><br>
+                        Ces connaissances doivent être utilisées <strong>UNIQUEMENT</strong> pour :<br>
+                        ✓ Vos propres systèmes<br>
+                        ✓ Environnements de lab autorisés<br>
+                        ✓ Avec permission écrite explicite<br><br>
+                        L'accès non autorisé à un système = <strong>CRIME</strong>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <button class="btn" id="darkToggle" onclick="toggleDarkMode()">🌙</button>
+        <button class="btn" onclick="window.print()">🖨️</button>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Masquer toutes les sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => {
+                sec.classList.remove('active');
+            });
+            
+            // Afficher la section sélectionnée
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Mettre à jour le header
+            const title = document.querySelector(`[data-section="${sectionId}"]`)?.textContent || 'Cybersécurité';
+            document.getElementById('mainHeader').innerHTML = 
+                `<h1>${title}</h1><p>Guide complet de cybersécurité - Théorie + Travaux Pratiques</p>`;
+            
+            // Activer le lien de navigation
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            const activeLink = document.querySelector(`[data-section="${sectionId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Scroll vers le top
+            document.querySelector('.main').scrollTop = 0;
+        }
+
+        // Mode sombre
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+
+        // Charger la préférence de mode sombre
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Affichage initial
+        window.addEventListener('load', () => {
+            showSection('accueil');
+        });
+    </script>
+</body>
+</html>
